@@ -27,3 +27,29 @@ def get_product_id(id: int):
             return product
 
     return "product Not found"
+
+
+@web.post("/product")
+def add_products(product: Product):
+    product_list.append(product)
+    return product
+
+
+@web.put("/product")
+def update_products(id: int, product: Product):
+    for i in range(len(product_list)):
+        if product_list[i].id == id:
+            product_list[i] = product
+            return "product added successfully"
+
+    return "No product found"
+
+
+@web.delete("/product")
+def delete_products(id: int):
+    for i in range(len(product_list)):
+        if product_list[i].id == id:
+            del product_list[i]
+            return "Product deleted Successfully"
+
+    return "No product found"
