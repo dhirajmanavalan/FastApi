@@ -3,8 +3,10 @@ from model import Product
 
 web = FastAPI()
 
+data = FastAPI()
 
-@web.get("/")
+
+@data.get("/")
 def greet():
     return {"message": "Hi, Welcome to this page"}
 
